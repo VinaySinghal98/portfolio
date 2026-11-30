@@ -6,7 +6,7 @@ import SectionLabel from "@/components/ui/SectionLabel";
 export default function Contact() {
   return (
     <section id="contact" className="py-24 px-6 max-w-6xl mx-auto">
-      <SectionLabel number="06" label="Let's Talk" />
+      <SectionLabel number="06" label="Let&apos;s Talk" />
 
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -19,8 +19,8 @@ export default function Contact() {
           Open to new <span className="text-accent">opportunities</span>.
         </h2>
         <p className="text-muted leading-relaxed mb-10">
-          If you're hiring for a Senior Frontend Engineer role or want to talk about
-          a project, I'd love to hear from you.
+          If you&apos;re hiring for a Senior Frontend Engineer role or want to talk about
+          a project, I&apos;d love to hear from you.
         </p>
 
         <div className="flex flex-wrap gap-4">
