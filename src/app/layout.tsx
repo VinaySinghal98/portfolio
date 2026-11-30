@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+export const metadata: Metadata = {
+  title: "Vinay Singhal — Senior Frontend Engineer",
+  description:
+    "Senior Frontend Engineer specializing in React, TypeScript, and real-time web applications. 4 years building at Zenarate.",
+  keywords: ["Frontend Engineer", "React", "TypeScript", "Next.js", "Vinay Singhal"],
+  openGraph: {
+    title: "Vinay Singhal — Senior Frontend Engineer",
+    description: "Building fast, interactive, production-grade web apps.",
+    url: "https://vinaybuilds.in",
+    siteName: "Vinay Singhal Portfolio",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={inter.variable}>
+      <body>{children}</body>
+    </html>
+  );
+}
