@@ -12,8 +12,9 @@ const config: Config = {
         bg: "#0b0b0c",
         surface: "#111113",
         border: "#1f1f23",
-        accent: "#3b82f6",
-        "accent-hover": "#2563eb",
+        // accent resolves from the CSS variable set by ThemeContext at runtime
+        accent: "var(--accent-color)",
+        "accent-hover": "var(--accent-hover)",
         muted: "#6b7280",
         subtle: "#374151",
       },

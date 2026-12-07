@@ -3,6 +3,13 @@
 import { motion } from "framer-motion";
 import { STATS } from "@/lib/data";
 
+function fireBlast(e: React.MouseEvent<HTMLAnchorElement>) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  window.dispatchEvent(new CustomEvent("particle-blast", { detail: { x, y } }));
+}
+
 export default function Hero() {
   return (
     <section className="min-h-screen flex flex-col justify-center px-6 max-w-6xl mx-auto pt-20">
@@ -53,12 +60,14 @@ export default function Hero() {
       >
         <a
           href="#work"
+          onClick={fireBlast}
           className="px-6 py-3 bg-accent text-white rounded font-medium hover:bg-accent-hover transition-colors duration-200"
         >
           View my work
         </a>
         <a
           href="#contact"
+          onClick={fireBlast}
           className="px-6 py-3 border border-border text-white rounded font-medium hover:border-accent transition-colors duration-200"
         >
           Contact me
@@ -66,6 +75,7 @@ export default function Hero() {
         <a
           href="/cv.pdf"
           target="_blank"
+          onClick={fireBlast}
           className="px-6 py-3 text-muted font-medium hover:text-white transition-colors duration-200"
         >
           CV ↗

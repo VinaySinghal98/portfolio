@@ -5,6 +5,9 @@
 :root {
   --font-inter: "Inter", sans-serif;
   --font-jetbrains: "JetBrains Mono", monospace;
+  /* Default theme accent — overridden at runtime by ThemeContext */
+  --accent-color: #3b82f6;
+  --accent-hover: #2563eb;
 }
 
 * {
@@ -25,7 +28,7 @@ body {
 }
 
 ::selection {
-  background: #3b82f6;
+  background: var(--accent-color);
   color: #fff;
 }
 

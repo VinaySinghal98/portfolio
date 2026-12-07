@@ -174,6 +174,8 @@ export default function ParticleBackground() {
 
     function handleClick(e: MouseEvent) { createBlast(e.clientX, e.clientY) }
     canvas.addEventListener("click", handleClick)
+    function handleBlastEvent(e: Event) { const ce = e as CustomEvent; createBlast(ce.detail.x, ce.detail.y) }
+    window.addEventListener("particle-blast", handleBlastEvent)
 
     let t = 0
     function loop() {
@@ -226,6 +228,7 @@ export default function ParticleBackground() {
       cancelAnimationFrame(animId)
       window.removeEventListener("resize", resize)
       canvas.removeEventListener("click", handleClick)
+      window.removeEventListener("particle-blast", handleBlastEvent)
     }
   }, [])
 
@@ -234,7 +237,7 @@ export default function ParticleBackground() {
       ref={canvasRef}
       style={{
         position: "fixed", inset: 0, width: "100%", height: "100%",
-        zIndex: 0, pointerEvents: "auto",
+        zIndex: 0, pointerEvents: "none",
       }}
     />
   )
