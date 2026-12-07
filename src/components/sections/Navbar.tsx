@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { NAV_LINKS } from "@/lib/data";
+import ThemeSwitcher from "@/components/ui/ThemeSwitcher";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -32,13 +33,16 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        <a
-          href="/cv.pdf"
-          target="_blank"
-          className="hidden md:block text-sm px-4 py-2 border border-accent text-accent rounded hover:bg-accent hover:text-white transition-all duration-200"
-        >
-          CV
-        </a>
+        <div className="hidden md:flex items-center gap-3">
+          <ThemeSwitcher />
+          <a
+            href="/cv.pdf"
+            target="_blank"
+            className="text-sm px-4 py-2 border border-accent text-accent rounded hover:bg-accent hover:text-white transition-all duration-200"
+          >
+            CV
+          </a>
+        </div>
       </nav>
     </header>
   );
