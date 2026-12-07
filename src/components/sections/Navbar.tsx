@@ -4,6 +4,13 @@ import { useState, useEffect } from "react";
 import { NAV_LINKS } from "@/lib/data";
 import ThemeSwitcher from "@/components/ui/ThemeSwitcher";
 
+function fireCVBlast(e: React.MouseEvent<HTMLAnchorElement>) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  window.dispatchEvent(new CustomEvent("particle-blast", {
+    detail: { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, size: "medium" },
+  }));
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -49,6 +56,7 @@ export default function Navbar() {
           <a
             href="/cv.pdf"
             target="_blank"
+            onClick={fireCVBlast}
             className="text-sm px-4 py-2 border border-accent text-accent rounded hover:bg-accent hover:text-white transition-all duration-200"
           >
             CV
@@ -97,7 +105,7 @@ export default function Navbar() {
             <a
               href="/cv.pdf"
               target="_blank"
-              onClick={closeMenu}
+              onClick={(e) => { closeMenu(); fireCVBlast(e); }}
               className="flex items-center justify-center w-full py-3 border border-accent text-accent rounded font-medium hover:bg-accent hover:text-white transition-all duration-200"
             >
               Download CV

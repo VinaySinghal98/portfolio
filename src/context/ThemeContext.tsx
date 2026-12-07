@@ -14,7 +14,7 @@ const ThemeContext = createContext<ThemeContextValue>({
 })
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [themeId, setThemeId] = useState<ThemeId>("default")
+  const [themeId, setThemeId] = useState<ThemeId>("doomsday")
 
   // Load saved theme from localStorage
   useEffect(() => {
